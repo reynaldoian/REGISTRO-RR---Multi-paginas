@@ -1,0 +1,38 @@
+{
+  "persona": {
+    "nombre": "reynaldo antonio",
+    "apellidos": "Pepin rodriguez",
+    "cedula": "402-2308567-4",
+    "fechaNacimiento": "1998-07-23",
+    "telefono": "8097725191",
+    "email": "reynaldo@gmail.com",
+    "direccion": "Santo Domingo",
+    "estadoCivil": "casado"
+  },
+  "familiares": [
+    {
+      "nombre": "Radhames",
+      "parentesco": "Profesor",
+      "edad": "40"
+    },
+    {
+      "nombre": "Rinaldo rodriguez",
+      "parentesco": "Padre",
+      "edad": "80"
+    }
+  ],
+  "condiciones": [
+    {
+      "enfermedad": "Dolor de cabeza",
+      "años": "20 años",
+      "detalle": "Nunca lo he tratado directamente con un médico"
+    }
+  ],
+  "internamientos": [
+    {
+      "fecha": "2025-11-13",
+      "centro": "Integral",
+      "diagnostico": "Precion alta"
+    }
+  ]
+}

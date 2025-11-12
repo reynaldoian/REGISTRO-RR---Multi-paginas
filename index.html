@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de Inscripción - Sistema de Registro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="main-container">
+        <header class="form-header">
+          <div class="brand">
+                <h1 class="brand-title">REGISTRO RR - Multi-pasos</h1>
+                <p class="brand-subtitle">Sistema de Inscripción </p>
+            </div>
+            <div class="header-badge">
+                <span class="badge">FORMULARIO RR</span>
+            </div>
+        </header>
+
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-label" id="progressLabel">Paso 1/5</div>
+        </div>
+  <!-- Navegación rápida entre formularios -->
+        <div class="quick-nav">
+            <button class="quick-nav-btn" onclick="showPage(1)">1. Datos Personales</button>
+            <button class="quick-nav-btn" onclick="showPage(2)">2. Familiares</button>
+            <button class="quick-nav-btn" onclick="showPage(3)">3. Condiciones</button>
+            <button class="quick-nav-btn" onclick="showPage(4)">4. Internamientos</button>
+            <button class="quick-nav-btn" onclick="showPage(5)">5. Resumen</button>
+        </div>
+    </div>
+        <div class="form-wrapper">
+            <!-- Página 1: Datos Personales -->
+            <div class="form-page active" id="page1">
+                <div class="page-header">
+                    <div class="page-icon">1</div>
+                    <h2 class="page-title">Datos Personales</h2>
+                </div>
+                <p class="page-description">Complete los datos básicos de la persona. <strong>Una persona = 1 registro.</strong></p>
+                
+                <form id="personalForm" class="form-content">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nombre">Nombre <span class="required">*</span></label>
+                            <input type="text" id="nombre" placeholder="Ingrese nombre" required>
+                            <span class="error" id="nombreError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="apellidos">Apellidos <span class="required">*</span></label>
+                            <input type="text" id="apellidos" placeholder="Ingrese apellidos" required>
+                            <span class="error" id="apellidosError"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="cedula">Cédula / ID <span class="required">*</span></label>
+                            <input type="text" id="cedula" placeholder="000-0000000-0" required>
+                            <span class="error" id="cedulaError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="fechaNacimiento">Fecha de Nacimiento <span class="required">*</span></label>
+                            <input type="date" id="fechaNacimiento" required>
+                            <span class="error" id="fechaNacimientoError"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="telefono">Teléfono <span class="required">*</span></label>
+                            <input type="tel" id="telefono" placeholder="(000) 000-0000" required>
+                            <span class="error" id="telefonoError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Correo Electrónico <span class="required">*</span></label>
+                            <input type="email" id="email" placeholder="usuario@ejemplo.com" required>
+                            <span class="error" id="emailError"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group full-width">
+                            <label for="direccion">Dirección</label>
+                            <input type="text" id="direccion" placeholder="Dirección completa">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="estadoCivil">Estado Civil</label>
+                            <select id="estadoCivil">
+                                <option value="">Seleccione</option>
+                                <option value="soltero">Soltero/a</option>
+                                <option value="casado">Casado/a</option>
+                                <option value="union">Unión Libre</option>
+                                <option value="divorciado">Divorciado/a</option>
+                                <option value="viudo">Viudo/a</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" disabled>Anterior</button>
+                        <button type="button" class="btn-primary" onclick="nextPage(2)">Siguiente</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Página 2: Familiares -->
+            <div class="form-page" id="page2">
+                <div class="page-header">
+                    <div class="page-icon">2</div>
+                    <h2 class="page-title">Familiares</h2>
+                </div>
+                <p class="page-description">Registre los familiares directos. Puede agregar <strong>muchos familiares</strong>.</p>
+
+                <form id="familiaresForm" class="form-content">
+                    <div class="add-item-section">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Nombre completo</label>
+                                <input type="text" id="newFamiliarNombre" placeholder="Ej: Dionisio Silverio">
+                            </div>
+                            <div class="form-group">
+                                <label>Parentesco</label>
+                                <input type="text" id="newFamiliarParentesco" placeholder="Ej: Padre, Madre, Hijo...">
+                            </div>
+                            <div class="form-group">
+                                <label>Edad</label>
+                                <input type="number" id="newFamiliarEdad" placeholder="Ej: 84" min="0">
+                            </div>
+                        </div>
+                        <button type="button" class="btn-add" onclick="addFamiliar()">+ Agregar Familiar</button>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="items-table" id="familiaresTable">
+                            <thead>
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>Parentesco</th>
+                                    <th>Edad</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="familiaresContainer">
+                                <!-- Los familiares se agregarán aquí dinámicamente -->
+                            </tbody>
+                        </table>
+                        <div id="familiaresEmpty" class="empty-state">No hay familiares registrados</div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" onclick="prevPage(1)">← Anterior</button>
+                        <button type="button" class="btn-primary" onclick="nextPage(3)">Siguiente →</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Página 3: Condiciones de Salud -->
+            <div class="form-page" id="page3">
+                <div class="page-header">
+                    <div class="page-icon">3</div>
+                    <h2 class="page-title">Condiciones de Salud Pre-Existentes</h2>
+                </div>
+                <p class="page-description">Registre las condiciones de salud actuales y su historial médico.</p>
+
+                <form id="condicionesForm" class="form-content">
+                    <div class="add-item-section">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Condición/Enfermedad</label>
+                                <input type="text" id="newCondicionNombre" placeholder="Ej: Dolor de cabeza, Diabetes">
+                            </div>
+                            <div class="form-group">
+                                <label>Años con la condición</label>
+                                <input type="number" id="newCondicionAnios" placeholder="Ej: 20" min="0">
+                            </div>
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Detalle adicional</label>
+                            <textarea id="newCondicionDetalle" placeholder="Ej: Nunca lo he tratado directamente con un médico" rows="2"></textarea>
+                        </div>
+                        <button type="button" class="btn-add" onclick="addCondicion()">+ Agregar Condición</button>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="items-table" id="condicionesTable">
+                            <thead>
+                                <tr>
+                                    <th>Condición</th>
+                                    <th>Años</th>
+                                    <th>Detalles</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="condicionesContainer">
+                                <!-- Las condiciones se agregarán aquí dinámicamente -->
+                            </tbody>
+                        </table>
+                        <div id="condicionesEmpty" class="empty-state">No hay condiciones registradas</div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" onclick="prevPage(2)">← Anterior</button>
+                        <button type="button" class="btn-primary" onclick="nextPage(4)">Siguiente →</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Página 4: Internamientos -->
+            <div class="form-page" id="page4">
+                <div class="page-header">
+                    <div class="page-icon">4</div>
+                    <h2 class="page-title">Internamientos Realizados</h2>
+                </div>
+                <p class="page-description">Registre los internamientos hospitalarios previos.</p>
+
+                <form id="internamientosForm" class="form-content">
+                    <div class="add-item-section">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Fecha de Inicio</label>
+                                <input type="date" id="newInternamientoInicio">
+                            </div>
+                            <div class="form-group">
+                                <label>Centro/Hospital</label>
+                                <input type="text" id="newInternamientoCentro" placeholder="Ej: Integral">
+                            </div>
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Diagnóstico/Razón</label>
+                            <input type="text" id="newInternamientoDiagnostico" placeholder="Ej: Migraña">
+                        </div>
+                        <button type="button" class="btn-add" onclick="addInternamiento()">+ Agregar Internamiento</button>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="items-table" id="internamientosTable">
+                            <thead>
+                                <tr>
+                                    <th>Diagnóstico</th>
+                                    <th>Fecha</th>
+                                    <th>Centro</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="internamientosContainer">
+                                <!-- Los internamientos se agregarán aquí dinámicamente -->
+                            </tbody>
+                        </table>
+                        <div id="internamientosEmpty" class="empty-state">No hay internamientos registrados</div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" onclick="prevPage(3)">← Anterior</button>
+                        <button type="button" class="btn-primary" onclick="nextPage(5)">Siguiente →</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Página 5: Resumen -->
+            <div class="form-page" id="page5">
+                <div class="page-header">
+                    <div class="page-icon">5</div>
+                    <h2 class="page-title">Resumen de Datos Registrados</h2>
+                </div>
+                <p class="page-description">Revise el resumen general. Puede <strong>editar</strong> cualquier sección regresando al paso correspondiente y luego <strong>grabar</strong>.</p>
+
+                <div id="resumen" class="summary-content"></div>
+
+                <div class="json-display">
+                    <div class="json-header">
+                        <span>Vista JSON (localStorage)</span>
+                        <button type="button" class="btn-copy" onclick="copyJSON()">Copiar JSON</button>
+                    </div>
+                    <pre id="jsonOutput"></pre>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-danger" onclick="clearForm()">Limpiar Todo</button>
+                    <button type="button" class="btn-secondary" onclick="prevPage(4)">← Anterior</button>
+                    <button type="button" class="btn-success" onclick="submitForm()">💾 Grabar</button>
+                </div>
+            </div>
+        </div>
+
+      
+
+    <script src="script.js"></script>
+</body>
+</html>

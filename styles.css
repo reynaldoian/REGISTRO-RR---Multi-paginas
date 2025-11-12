@@ -1,0 +1,749 @@
+/* ========================================
+   Variables CSS - Tema Compacto
+   ======================================== */
+:root {
+    --color-primary: #7c3aed;
+    --color-primary-light: #8b5cf6;
+    --color-primary-dark: #6d28d9;
+    --color-secondary: #0ea5e9;
+    --color-accent: #f59e0b;
+    --color-bg-light: #f8fafc;
+    --color-bg-card: #ffffff;
+    --color-bg-input: #f1f5f9;
+    --color-text-primary: #1e293b;
+    --color-text-secondary: #475569;
+    --color-text-muted: #64748b;
+    --color-border: #e2e8f0;
+    --color-border-light: #f1f5f9;
+    --color-success: #10b981;
+    --color-danger: #ef4444;
+    --color-warning: #f59e0b;
+    --color-shadow: rgba(0, 0, 0, 0.05);
+    --color-shadow-dark: rgba(0, 0, 0, 0.08);
+    
+    /* Tamaños y bordes más compactos */
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 8px;
+    --radius-pill: 20px;
+    
+    --shadow-sm: 0 1px 2px var(--color-shadow);
+    --shadow-md: 0 2px 4px var(--color-shadow);
+    --shadow-lg: 0 4px 8px var(--color-shadow-dark);
+    --shadow-card: 0 1px 3px var(--color-shadow);
+    --transition: all 0.2s ease;
+}
+
+/* ========================================
+   Reset y Base
+   ======================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #f0f4ff 0%, #f8fafc 100%);
+    color: var(--color-text-primary);
+    line-height: 1.4;
+    min-height: 100vh;
+    padding: 10px;
+}
+
+/* ========================================
+   Contenedor Principal Compacto
+   ======================================== */
+.main-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* ========================================
+   Header del Formulario - Compacto
+   ======================================== */
+.form-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding: 12px 20px;
+    background: var(--color-bg-card);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--color-border-light);
+}
+
+.brand {
+    flex: 1;
+}
+
+.brand-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 2px;
+    letter-spacing: -0.5px;
+}
+
+.brand-subtitle {
+    font-size: 0.8rem;
+    color: var(--color-text-secondary);
+    font-weight: 400;
+}
+
+.header-badge {
+    display: flex;
+    align-items: center;
+}
+
+.badge {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+    color: white;
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    font-size: 0.7rem;
+    font-weight: 600;
+    box-shadow: 0 2px 6px rgba(124, 58, 237, 0.3);
+}
+
+/* ========================================
+   Barra de Progreso - Compacta
+   ======================================== */
+.progress-container {
+    margin-bottom: 15px;
+    background: var(--color-bg-card);
+    padding: 12px 20px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--color-border-light);
+}
+
+.progress-bar {
+    width: 100%;
+    height: 6px;
+    background: var(--color-bg-input);
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+    position: relative;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+    border-radius: var(--radius-pill);
+    transition: width 0.3s ease;
+    width: 20%;
+}
+
+.progress-label {
+    text-align: right;
+    margin-top: 6px;
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+    font-weight: 500;
+}
+
+/* ========================================
+   Wrapper del Formulario - Compacto
+   ======================================== */
+.form-wrapper {
+    background: var(--color-bg-card);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--color-border-light);
+    margin-bottom: 15px;
+}
+
+/* ========================================
+   Páginas del Formulario
+   ======================================== */
+.form-page {
+    display: none;
+}
+
+.form-page.active {
+    display: block;
+}
+
+/* ========================================
+   Encabezado de Página - Compacto
+   ======================================== */
+.page-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.page-icon {
+    width: 35px;
+    height: 35px;
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+    color: white;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(124, 58, 237, 0.3);
+}
+
+.page-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+}
+
+.page-description {
+    color: var(--color-text-secondary);
+    margin-bottom: 15px;
+    line-height: 1.4;
+    font-size: 0.85rem;
+    padding-left: 45px;
+}
+
+.page-description strong {
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+/* ========================================
+   Formularios - Compactos
+   ======================================== */
+.form-content {
+    margin-top: 10px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    margin-bottom: 4px;
+}
+
+.required {
+    color: var(--color-danger);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+input[type="number"],
+select,
+textarea {
+    width: 100%;
+    padding: 8px 10px;
+    background: var(--color-bg-input);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-text-primary);
+    font-size: 0.85rem;
+    transition: var(--transition);
+    font-family: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    background: white;
+    box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.1);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 60px;
+}
+
+select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 12px;
+}
+
+/* ========================================
+   Mensajes de Error
+   ======================================== */
+.error {
+    color: var(--color-danger);
+    font-size: 0.75rem;
+    margin-top: 3px;
+    display: block;
+    min-height: 15px;
+}
+
+input.invalid,
+select.invalid,
+textarea.invalid {
+    border-color: var(--color-danger);
+    box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.1);
+}
+
+/* ========================================
+   Sección de Agregar Items - Compacta
+   ======================================== */
+.add-item-section {
+    background: rgba(124, 58, 237, 0.03);
+    border: 1px dashed var(--color-primary);
+    border-radius: var(--radius-md);
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+/* ========================================
+   Tablas de Items - Compactas
+   ======================================== */
+.table-container {
+    margin-bottom: 15px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--color-border);
+    position: relative;
+    min-height: 80px;
+}
+
+.items-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--color-bg-card);
+}
+
+.items-table th {
+    background: var(--color-bg-input);
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    font-size: 0.8rem;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.items-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--color-border-light);
+    font-size: 0.85rem;
+}
+
+.items-table tr:last-child td {
+    border-bottom: none;
+}
+
+.items-table tr:hover {
+    background: rgba(124, 58, 237, 0.02);
+}
+
+.empty-state {
+    text-align: center;
+    padding: 25px 15px;
+    color: var(--color-text-muted);
+    font-style: italic;
+    display: none;
+}
+
+.empty-state:only-child {
+    display: block;
+}
+
+.table-container:has(.empty-state:only-child) .items-table {
+    display: none;
+}
+
+/* ========================================
+   Botones - Compactos
+   ======================================== */
+button {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 8px 16px;
+    border: none;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    justify-content: center;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+    color: white;
+    box-shadow: 0 2px 6px rgba(124, 58, 237, 0.3);
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background: white;
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: var(--color-bg-input);
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.btn-add {
+    background: rgba(124, 58, 237, 0.05);
+    color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+    width: 100%;
+    margin-top: 10px;
+    font-weight: 500;
+}
+
+.btn-add:hover {
+    background: rgba(124, 58, 237, 0.1);
+    transform: translateY(-1px);
+}
+
+.btn-danger {
+    background: rgba(239, 68, 68, 0.05);
+    color: var(--color-danger);
+    border: 1px solid var(--color-danger);
+}
+
+.btn-danger:hover {
+    background: var(--color-danger);
+    color: white;
+}
+
+.btn-success {
+    background: linear-gradient(135deg, var(--color-success) 0%, #34d399 100%);
+    color: white;
+    box-shadow: 0 2px 6px rgba(16, 185, 129, 0.3);
+}
+
+.btn-success:hover {
+    background: linear-gradient(135deg, #0da271 0%, var(--color-success) 100%);
+    transform: translateY(-1px);
+}
+
+.btn-remove {
+    background: transparent;
+    color: var(--color-danger);
+    padding: 5px 10px;
+    font-size: 0.75rem;
+    border: 1px solid var(--color-danger);
+}
+
+.btn-remove:hover {
+    background: var(--color-danger);
+    color: white;
+}
+
+.btn-edit {
+    background: transparent;
+    color: var(--color-primary);
+    padding: 5px 10px;
+    font-size: 0.75rem;
+    border: 1px solid var(--color-primary);
+}
+
+.btn-edit:hover {
+    background: var(--color-primary);
+    color: white;
+}
+
+.btn-copy {
+    background: white;
+    color: var(--color-text-primary);
+    padding: 5px 10px;
+    font-size: 0.75rem;
+    border: 1px solid var(--color-border);
+}
+
+.btn-copy:hover {
+    background: var(--color-bg-input);
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+/* ========================================
+   Acciones del Formulario - Compactas
+   ======================================== */
+.form-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid var(--color-border);
+}
+
+/* ========================================
+   Resumen - Compacto
+   ======================================== */
+.summary-content {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.summary-section {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 15px;
+    box-shadow: var(--shadow-sm);
+}
+
+.summary-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.summary-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+.summary-body {
+    display: grid;
+    gap: 10px;
+}
+
+.summary-item {
+    display: flex;
+    gap: 6px;
+}
+
+.summary-label {
+    font-weight: 600;
+    color: var(--color-text-muted);
+    min-width: 120px;
+}
+
+.summary-value {
+    color: var(--color-text-primary);
+    flex: 1;
+}
+
+.summary-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.summary-list-item {
+    background: var(--color-bg-input);
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    border-left: 3px solid var(--color-primary);
+}
+
+/* ========================================
+   Display JSON Compacto
+   ======================================== */
+.json-display {
+    background: var(--color-bg-input);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-sm);
+}
+
+.json-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    background: var(--color-bg-card);
+    border-bottom: 1px solid var(--color-border);
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+}
+
+.json-display pre {
+    padding: 12px;
+    margin: 0;
+    overflow-x: auto;
+    color: var(--color-text-secondary);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    font-family: 'Courier New', monospace;
+    background: var(--color-bg-input);
+}
+
+/* ========================================
+   Navegación Rápida Compacta
+   ======================================== */
+.quick-nav {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+
+.quick-nav-btn {
+    background: white;
+    color: var(--color-text-secondary);
+    border: 1px solid var(--color-border);
+    padding: 6px 12px;
+    font-size: 0.75rem;
+    border-radius: var(--radius-pill);
+    transition: var(--transition);
+}
+
+.quick-nav-btn:hover {
+    background: var(--color-primary);
+    color: white;
+    border-color: var(--color-primary);
+}
+
+/* ========================================
+   Responsive Design Compacto
+   ======================================== */
+@media (max-width: 768px) {
+    body {
+        padding: 8px;
+    }
+
+    .form-wrapper {
+        padding: 15px;
+    }
+
+    .brand-title {
+        font-size: 1.4rem;
+    }
+
+    .page-title {
+        font-size: 1.1rem;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions button {
+        width: 100%;
+    }
+
+    .form-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .summary-item {
+        flex-direction: column;
+        gap: 3px;
+    }
+
+    .summary-label {
+        min-width: auto;
+    }
+
+    .page-description {
+        padding-left: 0;
+    }
+
+    .items-table {
+        display: block;
+        overflow-x: auto;
+    }
+
+    .quick-nav {
+        gap: 4px;
+    }
+
+    .quick-nav-btn {
+        padding: 5px 10px;
+        font-size: 0.7rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .brand-title {
+        font-size: 1.2rem;
+    }
+
+    .page-icon {
+        width: 30px;
+        height: 30px;
+        font-size: 0.9rem;
+    }
+
+    .add-item-section {
+        padding: 12px 10px;
+    }
+    
+    .form-header, .progress-container {
+        padding: 10px 15px;
+    }
+
+    .items-table th,
+    .items-table td {
+        padding: 8px 10px;
+        font-size: 0.75rem;
+    }
+
+    .page-description {
+        font-size: 0.8rem;
+        margin-bottom: 12px;
+    }
+}
